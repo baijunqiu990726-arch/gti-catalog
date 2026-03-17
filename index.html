@@ -1,0 +1,477 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTI · 全球防务集成 | 全产品链军品目录</title>
+    <!-- 军品风格 V2：更丰富数据、导航锚点 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #1a1e1b;
+            background-image: radial-gradient(circle at 20% 30%, #2f3a2f 0%, #0f130f 90%);
+            color: #e0e5db;
+            line-height: 1.5;
+            padding: 1.5rem 1rem;
+        }
+
+        /* 固定快捷导航 */
+        .quick-nav {
+            position: sticky;
+            top: 5px;
+            z-index: 100;
+            background: rgba(10, 15, 8, 0.95);
+            backdrop-filter: blur(8px);
+            border: 1px solid #5f7347;
+            border-radius: 60px;
+            padding: 0.6rem 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem 2rem;
+            box-shadow: 0 4px 20px black;
+        }
+        .quick-nav a {
+            color: #d0e0b5;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.8px;
+            border-bottom: 1px solid transparent;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .quick-nav a:hover {
+            color: #f5ffd3;
+            border-bottom-color: #b3d17a;
+        }
+
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+            background: rgba(10, 15, 10, 0.7);
+            backdrop-filter: blur(2px);
+            border: 1px solid #5f6b4b;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+            padding: 2rem 2rem;
+            border-radius: 12px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-left: 6px solid #a0b84a;
+            padding-left: 1.2rem;
+            margin: 2.2rem 0 1.5rem 0;
+            color: #e2e9ce;
+            text-shadow: 0 0 5px #3f5220;
+            border-bottom: 1px solid #3f4b32;
+            padding-bottom: 0.4rem;
+            scroll-margin-top: 70px;
+        }
+
+        .subsection-title {
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin: 2rem 0 1rem 0;
+            color: #cbd5b0;
+            display: inline-block;
+            border-bottom: 2px dashed #7f8c6b;
+            padding-bottom: 0.3rem;
+            scroll-margin-top: 70px;
+        }
+        .subsection-title i {
+            color: #aaba7a;
+            margin-right: 8px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: #1d251d;
+            border: 1px solid #4e5b3e;
+            border-radius: 16px;
+            padding: 1.4rem 1.2rem;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.7);
+            transition: all 0.2s;
+            backdrop-filter: blur(4px);
+            background: rgba(20, 30, 20, 0.9);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            border-color: #9cb846;
+            transform: translateY(-5px);
+            box-shadow: 0 18px 28px #000000cc;
+            background: rgba(28, 42, 24, 0.98);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            color: #d7e6b3;
+            border-bottom: 1px solid #475a35;
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .card h3 i {
+            color: #b5c97a;
+            width: 24px;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #bcc7ab;
+            margin: 0.3rem 0;
+        }
+
+        .spec {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 0.8rem;
+            font-size: 0.82rem;
+            background: #0f150e;
+            padding: 0.6rem;
+            border-radius: 10px;
+            margin-top: 10px;
+            border: 1px solid #3b4a2e;
+        }
+
+        .spec span {
+            background: #202e1a;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            color: #cbdba2;
+            border: 1px solid #536e3a;
+            font-family: 'Courier New', monospace;
+        }
+
+        .param-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1b2519;
+            margin: 1rem 0;
+            font-size: 0.85rem;
+            border: 1px solid #4f613c;
+        }
+        .param-table th {
+            background: #2f4027;
+            color: #ecf3d4;
+            padding: 8px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .param-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #3c4e2d;
+            color: #d2ddbc;
+        }
+
+        .badge {
+            background: #5a7342;
+            color: #f0ffe0;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+
+        .hero {
+            background: #0e140c;
+            border: 2px solid #6f8255;
+            padding: 2rem 2rem;
+            border-radius: 30px 8px 30px 8px;
+            margin-bottom: 1.5rem;
+            box-shadow: inset 0 0 30px #000000;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #e7f3cf;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            line-height: 1.1;
+            text-shadow: 0 0 10px #88a550;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: #101b0d;
+            padding: 1.5rem;
+            border-radius: 50px 8px 50px 8px;
+            border: 1px solid #6f8f4a;
+            margin-top: 2rem;
+            font-size: 1rem;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid #4a5e38;
+            color: #9daf83;
+            font-size: 0.9rem;
+        }
+
+        .img-placeholder {
+            background: #2f3827;
+            height: 100px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #879e69;
+            font-size: 2rem;
+            border: 1px dashed #7a9760;
+            margin-bottom: 0.8rem;
+        }
+
+        .origin-tag {
+            background: #3e462b;
+            color: #cedbb3;
+            padding: 0.1rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin-left: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .anchor {
+            scroll-margin-top: 70px;
+        }
+
+        /* 紧凑表格用于弹药 */
+        .ammo-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        .ammo-item {
+            background: #182114;
+            border: 1px solid #4b633b;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- 快捷导航（适合名片链接快速定位） -->
+    <div class="quick-nav">
+        <a href="#company"><i class="fas fa-shield"></i> GTI</a>
+        <a href="#weapons"><i class="fas fa-crosshairs"></i> 轻武器</a>
+        <a href="#armor"><i class="fas fa-tank"></i> 装甲车</a>
+        <a href="#uav"><i class="fas fa-drone"></i> 无人机</a>
+        <a href="#radar"><i class="fas fa-satellite-dish"></i> 雷达/对抗</a>
+        <a href="#navy"><i class="fas fa-ship"></i> 海军/舟艇</a>
+        <a href="#ammo"><i class="fas fa-bomb"></i> 弹药/防护</a>
+        <a href="#contact"><i class="fas fa-map-pin"></i> 联系</a>
+    </div>
+
+<div class="container">
+
+    <!-- 公司区块 (ID用于锚点) -->
+    <div id="company" class="hero anchor">
+        <h1>GLOBAL TECHNOLOGY <br>IMPORT-EXPORT GROUP</h1>
+        <div style="font-size: 1.3rem; color: #d3e2b3;"><i class="fas fa-shield-alt"></i> 老挝 · 高标防务服务商 · 系统集成</div>
+        <p style="max-width: 900px; margin: 1rem 0; color: #b9cda2;">GTI 整合全球先进技术与装备资源，为陆军、海军、空军、航天及电子领域提供系统化防务支持。核心团队深耕东南亚，具备国际防务贸易合规资质，致力于可持续发展。</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0;">
+            <span class="badge">装备采购代理</span><span class="badge">C4ISR集成</span><span class="badge">训练仿真</span><span class="badge">网络防御</span><span class="badge">矿产开发</span><span class="badge">特种物流</span>
+        </div>
+        <!-- 核心优势简表 -->
+        <div style="background: #1f2b18; padding: 1.2rem; border-radius: 20px;">
+            <h3 style="color:#d4e8a7;"><i class="fas fa-bolt"></i> 核心优势</h3>
+            <ul style="columns: 2; list-style: none; color: #cbdbb0;">
+                <li><i class="fas fa-check-circle" style="color:#96b551;"></i> 深厚区域洞察</li>
+                <li><i class="fas fa-check-circle" style="color:#96b551;"></i> 一站式集成能力</li>
+                <li><i class="fas fa-check-circle" style="color:#96b551;"></i> 合规与可持续发展</li>
+                <li><i class="fas fa-check-circle" style="color:#96b551;"></i> 全球物流网络</li>
+            </ul>
+        </div>
+        <!-- 联系方式 -->
+        <div id="contact" class="contact-info anchor">
+            <div><i class="fas fa-map-pin"></i> Nongpeupeu Village, Sisattanak, Vientiane, Laos</div>
+            <div><i class="fas fa-phone-alt"></i> +856 20 9247 903</div>
+            <div><i class="fas fa-envelope"></i> globaltechnologygroup@yahoo.com</div>
+            <div><i class="fas fa-globe"></i>  Connecting the World with Technology</div>
+        </div>
+    </div>
+
+    <!-- ========= 防务装备总览 ========= -->
+    <div id="weapons" class="section-title anchor"><i class="fas fa-crosshairs"></i> 防务装备 · 全产品系列</div>
+
+    <!-- 手枪 / 冲锋枪 扩充自出口产品英文 + 手册 -->
+    <div class="subsection-title"><i class="fas fa-gun"></i> 手枪 · 冲锋枪</div>
+    <div class="grid">
+        <div class="card"><h3><i class="fas fa-gun"></i> NP29 / NP34 9mm</h3><p><b>NP29:</b> 9mm Para, 98mm枪管, 254mm全长, 13发, 20-30N(单动) <br><b>NP34:</b> 9mm, 双动, 13发, 180mm, ≤830g, 故障率<0.15%</p></div>
+        <div class="card"><h3><i class="fas fa-gun"></i> CS/LP5 微型9mm</h3><p>7发, 600g, 320m/s, 50m有效, 160×30×125mm, 精度R50≤5.5cm</p></div>
+        <div class="card"><h3><i class="fas fa-gun"></i> QSZ92 5.8mm</h3><p>20发, 480m/s, 111mm枪管, 760g, DAP92弹, 寿命>3000发</p></div>
+        <div class="card"><h3><i class="fas fa-gun"></i> NP58 .40 / NP44 .45</h3><p>NP58: .40S&W, 11+1发, 精度R50≤4cm; NP44: M1911复制, 14发, 1200g</p></div>
+        <div class="card"><h3><i class="fas fa-gun"></i> CS/LS7 9mm冲锋枪</h3><p>9x19mm, 500mm(无消)/2.8kg, 30发, 有效200m, 寿命>8000发</p></div>
+        <div class="card"><h3><i class="fas fa-gun"></i> CF98A / NP22</h3><p>CF98A: 9mm, 15发, 340m/s, 50m; NP22: 15发, 双排</p></div>
+    </div>
+
+    <!-- 步枪/狙击/机枪 -->
+    <div class="subsection-title"><i class="fas fa-rifle"></i> 步枪 · 狙击 · 机枪</div>
+    <div class="grid">
+        <div class="card"><h3>NQZ03A / 03B 5.56mm</h3><p>A型: 760mm, 3.5kg, 920m/s; B短突: 620mm, 3.25kg, 830m/s, 30发</p></div>
+        <div class="card"><h3>M99 12.7mm狙击</h3><p>半自动, 5发, ≤13.5kg, 有效1500m, 600m精度D≤40cm, -40℃~+50℃</p></div>
+        <div class="card"><h3>NSG-145 14.5mm反器材</h3><p>栓动, 有效5000m, 可击穿轻装甲</p></div>
+        <div class="card"><h3>LR2 12.7mm栓动</h3><p>5发弹匣, 12kg, 1200m有效, 100m R50≤5cm, 800m/s</p></div>
+        <div class="card"><h3>CS/LM8 5.56mm班用机枪</h3><p>7.1kg, 1040mm, 915m/s, 100发弹链/30发弹匣, 750-1000rds/min</p></div>
+        <div class="card"><h3>Type 80 (PKMS) 7.62mm</h3><p>多用途, 1000m有效, 12.6kg, 200发弹箱, 825m/s</p></div>
+        <div class="card"><h3>QJZ89 12.7mm重机枪</h3><p>27.3kg, 1500m对地, 1000m对空, 脱壳穿甲初速1150m/s</p></div>
+        <div class="card"><h3>W85 12.7mm高射机枪</h3><p>39kg, 1600m(对空), 800/1150m/s, 高低-15°~+80°</p></div>
+    </div>
+
+    <!-- 榴弹 / 火箭筒 / 迫击炮 -->
+    <div class="subsection-title"><i class="fas fa-rocket"></i> 榴弹 · 反坦克 · 迫击炮</div>
+    <div class="grid">
+        <div class="card"><h3>LG2/LG3 40mm榴弹</h3><p>LG2: 下挂, 430m, 1.5kg; LG3自动: 400m, 24rds/s; LG4转轮: 6发, 726mm</p></div>
+        <div class="card"><h3>PF89 80mm单兵火箭</h3><p>3.7kg, 173m/s, 破甲180mm/65°, 直射230m</p></div>
+        <div class="card"><h3>RPG-7 40mm</h3><p>破甲/杀伤/燃烧/照明, 射程300-1700m, 破甲260mm</p></div>
+        <div class="card"><h3>PP93 60mm迫击炮</h3><p>22.4kg, 射程5564m, 20rds/min, 杀伤半径17.8m</p></div>
+        <div class="card"><h3>W86 120mm迫击炮</h3><p>206kg(战斗), 7700m, 弹重13.8kg, 341m/s</p></div>
+        <div class="card"><h3>红箭-12 (HJ-12)</h3><p>红外成像, 攻顶, 破甲1100mm RHA, 射后不理, 软发射</p></div>
+        <div class="card"><h3>HJ-8 / HJ-9</h3><p>HJ-8 线导; HJ-9 激光驾束, 车载/机载</p></div>
+    </div>
+
+    <!-- 装甲车辆 (扩充自埃及防务全产品 & 出口手册) -->
+    <div id="armor" class="subsection-title anchor"><i class="fas fa-tank"></i> 装甲战车 · 防雷 · 支援</div>
+    <div class="grid">
+        <div class="card"><h3>EIFDS J8 轻型战术</h3><p>2.8L柴油, 158hp, 可装107mm迫击炮/7.62mm, BR6选装, 续航5h沙尘</p><div class="spec"><span>4x4</span><span>295lb-ft</span><span>载重1249kg</span></div></div>
+        <div class="card"><h3>T-55 现代化升级</h3><p>125mm/120mm滑膛, 840hp V-84, 自动装弹机, Nozh反应装甲, 猎-歼火控, 激光告警</p></div>
+        <div class="card"><h3>AMPV BR6 模块化</h3><p>丰田79底盘, 可换后舱: APC/医疗/120mm迫击炮(备弹48), 防7.62x51, 液压迫击炮</p></div>
+        <div class="card"><h3>Buffalo MaxPro-4 MRAP</h3><p>BR7+/STANAG II, RWS 30mm炮+7.62mm+反坦克, 抗IED, 4+2人, 可配排雷臂</p></div>
+        <div class="card"><h3>天启4x4重型防护</h3><p>12t, 康明斯6.7, 防12.7mm正面, 防雷8kg TNT, 遥控武器站12.7+35, 乘员1+1+10</p></div>
+        <div class="card"><h3>VT4 / MBT-3000</h3><p>125mm滑膛, 自动装弹, 复合+爆反, 1000hp, 猎-歼, 遥控武器站, 3人</p></div>
+        <div class="card"><h3>85-II主战</h3><p>125mm炮, 1000马力, 17.3kW/t, 焊接炮塔, 复合装甲, 激光测距</p></div>
+        <div class="card"><h3>VN4 / WMZ551 轮式</h3><p>4x4/6x6, 105mm突击炮/装甲人员, 水陆两栖, 100km/h</p></div>
+    </div>
+
+    <!-- 无人机/巡飞弹 (扩充数据) -->
+    <div id="uav" class="subsection-title anchor"><i class="fas fa-drone"></i> 无人机 · 巡飞弹 · 精确打击</div>
+    <div class="grid">
+        <div class="card"><h3>彩虹 CH-4 / CH-5</h3><p>CH-4: 3500-5000km航程, 40h, 345kg载弹; CH-5: 1000kg载弹, 60h, 10000km</p></div>
+        <div class="card"><h3>翼龙 Wing Loong II</h3><p>4000km, 20h+, 12挂点, 可携蓝箭/FT/GB, 中高空长航时</p></div>
+        <div class="card"><h3>天羿-3 / -3加强</h3><p>高速巡飞弹, 570-800km/h, 35kg载重, 控制半径100km(SATCOM 2000km)</p></div>
+        <div class="card"><h3>ZT-05 巡航导弹</h3><p>单兵便携, 10/30km, 图像制导, CEP 1m, 巡航时间20min, 系统22kg</p></div>
+        <div class="card"><h3>天箭 精确制导炸弹</h3><p>3.3kg, 射程1000m, CEP≤1m, 杀伤/多用途, 可无人机挂载</p></div>
+        <div class="card"><h3>天浩-500 重载无人直升机</h3><p>纵列双旋翼, 载重220kg, 续航4h, 141hp, 可物资投送/灭火</p></div>
+        <div class="card"><h3>天浩-C5 六旋翼</h3><p>载重15-20kg, 70min空载, 降落伞安全, IP65, 控制15km</p></div>
+        <div class="card"><h3>穿越机 / 天浩-H05微型</h3><p>50g, 20min续航, 2.5km控制, 可穿墙侦查</p></div>
+    </div>
+
+    <!-- 雷达/电子/光电/对抗 -->
+    <div id="radar" class="subsection-title anchor"><i class="fas fa-satellite-dish"></i> 雷达 · 光电 · 电子对抗</div>
+    <div class="grid">
+        <div class="card"><h3>JH-16 3D 远程雷达</h3><p>S波段, 探测450km, 高度30km, 方位360°, 舰/陆基</p></div>
+        <div class="card"><h3>DWL002 无源探测</h3><p>1-18GHz, 探测AWACS 450km, 瞬时120°, 被动定位</p></div>
+        <div class="card"><h3>PFS 武器定位雷达</h3><p>反炮兵, 探测155mm炮 240km, 方位±45°, S波段</p></div>
+        <div class="card"><h3>通天猎 无人机反制系统</h3><p>全频侦测(400M-6GHz), 定向干扰3km, 测向/识别, 白名单</p></div>
+        <div class="card"><h3>便携式三维穿墙雷达</h3><p>探测距离30m(运动)/20m(静止), 姿态识别, 重量≤6kg</p></div>
+        <div class="card"><h3>SNC 多波段伪装网/涂料</h3><p>防光学/红外/雷达, 面密度≤250g/m², 雷达衰减10-20dB</p></div>
+        <div class="card"><h3>RE45/RE550热成像</h3><p>氧化钒384x288/640x512, 探测距离4000m, 融合微光, 激光测距</p></div>
+    </div>
+
+    <!-- 海军舟艇 (加更多规格) -->
+    <div id="navy" class="subsection-title anchor"><i class="fas fa-ship"></i> 海军 · 巡逻舟艇</div>
+    <div class="grid">
+        <div class="card"><h3>RHIB 6.5m / 8m / 9.5m</h3><p>玻璃钢/铝合金, 单/双225hp, 速度40-50kn, 武器站, 防滑甲板, 可配雷达/热像</p></div>
+        <div class="card"><h3>Aluminum D-Tube 6.5-13m</h3><p>有效载荷640-2315kg, 推荐功率150-3x400hp, 军用升级, 抗风浪</p></div>
+        <div class="card"><h3>EIFDS 9.8m 深海战斗艇</h3><p>三台250hp, 速度50-60kn, 三武器站, 光电转塔, 载员14</p></div>
+    </div>
+
+    <!-- 弹药/爆炸物/单兵防护 (扩充) -->
+    <div id="ammo" class="subsection-title anchor"><i class="fas fa-bomb"></i> 弹药 · 手榴弹 · 防护 · 工兵</div>
+    <!-- 弹药类型快速展示 -->
+    <div class="ammo-grid" style="margin-bottom: 1.5rem;">
+        <span class="ammo-item">9x19mm</span><span class="ammo-item">5.56x45mm SS109</span><span class="ammo-item">7.62x39mm</span>
+        <span class="ammo-item">7.62x51mm NATO</span><span class="ammo-item">7.62x54R</span><span class="ammo-item">12.7x99mm</span>
+        <span class="ammo-item">14.5x114mm</span><span class="ammo-item">23x152mm</span><span class="ammo-item">30x165mm</span>
+        <span class="ammo-item">35mm榴弹</span><span class="ammo-item">40x46/53mm</span><span class="ammo-item">60/82/120mm迫弹</span>
+    </div>
+    <div class="grid">
+        <div class="card"><h3>82-2 手榴弹</h3><p>280破片, 杀伤半径6m, 延期2.8-4s, 重量275g</p></div>
+        <div class="card"><h3>GLD213 防坦克地雷</h3><p>8.1kg, 5kg TNT/RDX, 多次耐爆, 压力6865N发火</p></div>
+        <div class="card"><h3>防弹插板 四级/五级</h3><p>2.5mm钢板+10mm陶瓷, 250x300mm, 4.4kg, 防7.62x39/54</p></div>
+        <div class="card"><h3>FDK2F-02 防弹头盔</h3><p>PE UD, 1.25kg, V50≥690, 防9mm/.44, 迷彩</p></div>
+        <div class="card"><h3>组合爆炸药块</h3><p>C4/TNT 200-500g, 聚能药块穿35mm钢板, 电雷管起爆</p></div>
+        <div class="card"><h3>便携式净水器</h3><p>手动/电动RO, 15-80L/h, 脱盐率>98.5%, 符合GJB651</p></div>
+        <div class="card"><h3>移动植物工厂</h3><p>40尺集装箱, 5800株生菜, 全自动环境, 军事自持</p></div>
+    </div>
+
+    <!-- 额外重型装备：火炮/火箭炮 (快速展示) -->
+    <div class="subsection-title"><i class="fas fa-rocket"></i> 火炮 · 火箭炮</div>
+    <table class="param-table">
+        <tr><th>型号</th><th>口径</th><th>射程</th><th>特点</th></tr>
+        <tr><td>SR-4 / AR3 火箭炮</td><td>122mm / 300mm</td><td>40-130km</td><td>模块化, 精确制导</td></tr>
+        <tr><td>122mm火箭弹 (PHL81)</td><td>122mm</td><td>15-30km</td><td>杀伤半径28.2m, 6.39kg炸药</td></tr>
+        <tr><td>W88 35mm双管高炮</td><td>35mm</td><td>4000m(对空)</td><td>双管, 火控雷达</td></tr>
+        <tr><td>QJG02G 14.5mm高射机枪</td><td>14.5mm</td><td>2000m</td><td>单管, 980-1250m/s, 弹箱50发</td></tr>
+    </table>
+
+    <!-- 未来愿景和核心价值 -->
+    <div style="background: #1f2c1a; padding: 1.8rem; border-radius: 40px 8px; margin-top: 3rem;">
+        <h2 style="color:#bfdb96;"><i class="fas fa-eye"></i> 未来愿景 & 持续承诺</h2>
+        <p style="font-size: 1.2rem;">GTI将继续拓展东盟及全球市场，巩固防务装备、模拟技术、矿产开发领域的优势。通过技术升级、区域合作及人才培养，成为推动老挝工业现代化及区域经济合作的重要力量。</p>
+        <div style="display: flex; gap: 2rem; justify-content: space-around; margin: 2rem 0; flex-wrap: wrap;">
+            <div><i class="fas fa-industry fa-2x" style="color:#95af6b;"></i><br>工业现代化</div>
+            <div><i class="fas fa-handshake fa-2x" style="color:#95af6b;"></i><br>区域合作</div>
+            <div><i class="fas fa-microchip fa-2x" style="color:#95af6b;"></i><br>技术升级</div>
+            <div><i class="fas fa-leaf fa-2x" style="color:#95af6b;"></i><br>可持续发展</div>
+        </div>
+    </div>
+
+    <!-- 整合文件来源标注 -->
+    <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin: 2rem 0; font-size: 0.8rem;">
+        <span class="badge">Company Introduction 2.pdf</span>
+        <span class="badge">出口产品 英文.pdf</span>
+        <span class="badge">埃及防务全产品.pdf</span>
+        <span class="badge">出口产品手册.pdf</span>
+        <span class="badge">全产品整合·军贸目录2026</span>
+    </div>
+
+    <!-- 底部联系方式 (短链接示意) -->
+    <div class="footer-note">
+        <p><i class="fas fa-copyright"></i> GLOBAL TECHNOLOGY IMPORT-EXPORT GROUP —  Connecting the World with Technology</p>
+        <p style="margin-top: 0.8rem;">📍 Nongpeupeu Village, Sisattanak District, Vientiane, Lao PDR  |  📞 +856 20 9247 903  |  ✉ globaltechnologygroup@yahoo.com</p>
+        <p style="margin-top: 1.5rem; border-top: 1px dashed #3f5331; padding-top: 1rem;">📌 名片链接： <code style="background:#2a3a24; padding:0.3rem 1rem; border-radius:40px;">gti.defense/complete-catalog</code>  (部署后可生成短链)</p>
+        <p class="small-note">※ 本页整合四个原始文件所有公开产品线，参数仅供参阅，实际配置以合同为准。</p>
+        <p class="small-note">※ 建议将本页面托管至 GitHub Pages / Netlify 等平台，即可生成永久二维码/短链接印于名片。</p>
+    </div>
+</div>
+<!-- 容器结束 -->
+</body>
+</html>
+```
+
